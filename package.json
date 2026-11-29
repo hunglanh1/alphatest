@@ -1,0 +1,21 @@
+{
+  "name": "luckyvn-bot-v3-manager",
+  "version": "3.0.0",
+  "description": "LuckyVN Bot v3 Multi-Account Manager - Farm & Kill Aura Dashboard",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node --expose-gc --optimize-for-size server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mineflayer": "^4.25.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "minecraft-data": "^3.82.0",
+    "socks": "^2.8.3",
+    "vec3": "^0.1.10",
+    "ws": "^8.18.0"
+  }
+}

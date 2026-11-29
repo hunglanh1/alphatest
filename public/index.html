@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUCKYVN MANAGER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Bottom Nav (chỉ hiển thị trên màn hình nhỏ <= 920px) -->
+    <aside class="sidebar">
+      <nav class="nav-menu" aria-label="Điều hướng di động">
+        <button class="nav-item active" data-tab="accounts">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Tài khoản</span>
+          <span class="nav-badge" id="nav-running-badge">0</span>
+        </button>
+        <button class="nav-item" data-tab="stats">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Level</span>
+        </button>
+        <button class="nav-item" data-tab="missions">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Nhiệm vụ</span>
+        </button>
+        <button class="nav-item" data-tab="console">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">Console</span>
+        </button>
+        <button class="nav-item" data-tab="maps">
+          <span class="nav-icon">🗺</span>
+          <span class="nav-label">Bản đồ</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Cài đặt</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Unified Pro Workspace -->
+    <div class="workspace">
+      <!-- Unified Sleek Topbar (dùng chung cho cả Chế độ 1 Bảng & Chế độ 2 Thẻ) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="pro-brand" aria-label="LUCKYVN MANAGER">
+            <span class="pro-brand-dot">LM</span>
+            <span class="pro-brand-name">LUCKYVN MANAGER</span>
+          </div>
+          <div class="topbar-status-chip" title="Số tài khoản đang hoạt động">
+            <span class="pulse-dot"></span>
+            <span><strong id="topbar-running">0</strong>/<span id="topbar-total">0</span> online</span>
+          </div>
+          <div class="ws-pill" id="ws-status" style="cursor:pointer" title="Bấm để Đăng nhập / Đăng ký / Quản lý tài khoản Web">
+            <span class="dot offline"></span>
+            <span>🔑 Đăng nhập</span>
+          </div>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Điều hướng chính">
+          <button class="top-nav-item active" data-tab="accounts">👥 Tài khoản</button>
+          <button class="top-nav-item" data-tab="stats">📊 Level</button>
+          <button class="top-nav-item" data-tab="missions">🎯 Nhiệm vụ</button>
+          <button class="top-nav-item" data-tab="console">💻 Console</button>
+          <button class="top-nav-item" data-tab="maps">🗺 Bản đồ</button>
+          <button class="top-nav-item" data-tab="settings">⚙ Cài đặt</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-mode-toggle" id="btn-toggle-ui-mode" title="Chuyển đổi giữa Chế độ Bảng (1) và Chế độ Thẻ (2)">
+            <span class="mode-toggle-icon" id="ui-mode-icon">☰</span>
+            <span id="ui-mode-label">Chế độ Bảng</span>
+          </button>
+          <button class="btn btn-sm btn-top-connect" id="btn-top-start-all">▶ Connect All</button>
+          <button class="btn btn-sm btn-top-stop" id="btn-top-stop-all">⏹ Stop All</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Banner yêu cầu đăng nhập tài khoản Web -->
+        <div class="remote-connect-banner" id="auth-banner" style="display:none">
+          <div class="rcb-text">
+            <strong id="rcb-title">🔒 Chưa đăng nhập tài khoản Web</strong>
+            <span id="rcb-sub">Mỗi tài khoản Web có dữ liệu riêng biệt (danh sách acc Minecraft, bản đồ, cài đặt &amp; thống kê). Hãy đăng nhập hoặc đăng ký để bắt đầu.</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-banner-login">🔑 Đăng nhập / Đăng ký</button>
+        </div>
+
+        <!-- TAB 1: ACCOUNTS -->
+        <section class="tab-panel active" id="tab-accounts">
+          <!-- Unified Pro Hero Header (dùng chung phong cách Chế độ 1 cho cả 2 chế độ) -->
+          <div class="pro-hero">
+            <div class="pro-hero-row">
+              <div class="pro-hero-left">
+                <h1 class="pro-hero-title">LUCKYVN MANAGER</h1>
+                <span class="pro-hero-meta">
+                  <span id="compact-server-label">mc.luckyvn.com:25565</span>
+                  <span class="meta-sep">•</span>
+                  <span class="meta-online-dot"></span>
+                  <span id="compact-online-text">0/0 online</span>
+                </span>
+                <span id="sidebar-server" style="display:none">mc.luckyvn.com:25565</span>
+                <div class="pro-mini-kpis">
+                  <span class="kpi-chip">👥 <strong id="stat-total">0</strong></span>
+                  <span class="kpi-chip kpi-green">⚡ <strong id="stat-running">0</strong></span>
+                  <span class="kpi-chip kpi-blue">⛏ <strong id="stat-mining">0</strong></span>
+                  <span class="kpi-chip kpi-purple">⚔ <strong id="stat-combat">0</strong></span>
+                  <span class="kpi-chip kpi-amber">🔄 <strong id="stat-connecting">0</strong></span>
+                </div>
+              </div>
+              <div class="pro-hero-actions">
+                <button class="btn btn-sm btn-secondary" id="btn-check-ping-all" title="Đo Ping / độ trễ (ms) cho tất cả hoặc các acc đang chọn">📶 Check Ping</button>
+                <button class="btn btn-sm btn-dump" id="btn-open-dump">📦 Gom đồ</button>
+                <button class="btn btn-sm btn-secondary" id="btn-open-bulk">📥 Nhập nhiều</button>
+                <button class="btn btn-sm btn-pro-white" id="btn-open-add">+ Thêm Acc</button>
+              </div>
+            </div>
+            <!-- Thanh bật/tắt nhanh chỉ hiện trên điện thoại -->
+            <div class="mobile-quick-power">
+              <button class="btn btn-sm btn-top-connect" id="btn-mobile-start-all">▶ Bật tất cả</button>
+              <button class="btn btn-sm btn-top-stop" id="btn-mobile-stop-all">⏹ Tắt tất cả</button>
+            </div>
+            <div class="online-progress-track" title="Tỷ lệ tài khoản Online / Lỗi">
+              <div class="online-progress-fill" id="online-progress-fill" style="width:0%"></div>
+              <div class="online-progress-err" id="online-progress-err" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Unified Smart Filter & Control Bar -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="filter-pills" id="account-filter-pills">
+                <button class="filter-pill active" data-filter="all">Tất cả <span class="pill-cnt" id="cnt-all">0</span></button>
+                <button class="filter-pill" data-filter="pinned">📌 Đã ghim <span class="pill-cnt" id="cnt-pinned">0</span></button>
+                <button class="filter-pill" data-filter="running">🟢 Đang chạy <span class="pill-cnt" id="cnt-running">0</span></button>
+                <button class="filter-pill" data-filter="afk">💤 AFK <span class="pill-cnt" id="cnt-afk">0</span></button>
+                <button class="filter-pill" data-filter="combat">⚔ Combat <span class="pill-cnt" id="cnt-combat">0</span></button>
+                <button class="filter-pill" data-filter="stopped">⚪ Đã dừng <span class="pill-cnt" id="cnt-stopped">0</span></button>
+              </div>
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="chk-select-all" />
+                <span>Chọn (<strong id="selected-count">0</strong>)</span>
+              </label>
+            </div>
+            <div class="toolbar-right">
+              <div class="search-wrap">
+                <span class="search-ico">🔍</span>
+                <input type="text" id="search-account" class="search-input" placeholder="Tìm tên acc, map, ghi chú..." />
+              </div>
+              <div class="bulk-sel-btns">
+                <button class="btn btn-sm btn-success" id="btn-start-selected" disabled>▶ Chạy chọn</button>
+                <button class="btn btn-sm btn-danger-outline" id="btn-stop-selected" disabled>⏹ Dừng chọn</button>
+                <button class="btn btn-sm btn-danger" id="btn-delete-selected" disabled title="Xóa nhiều tài khoản đã chọn cùng lúc">🗑 Xóa chọn</button>
+              </div>
+              <div class="view-switcher" role="group" aria-label="Chuyển kiểu hiển thị">
+                <button class="view-switch-btn active" id="btn-view-cards" data-ui-mode="cards" title="Chế độ 2: Thẻ Pro">⊞</button>
+                <button class="view-switch-btn" id="btn-view-compact" data-ui-mode="compact" title="Chế độ 1: Bảng Pro">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accounts Pro Cards Grid (Chế độ 2 - Đồng bộ phong cách Chế độ 1) -->
+          <div class="accounts-grid" id="accounts-grid"></div>
+
+          <!-- Accounts Pro Table (Chế độ 1 - Bảng Gọn) -->
+          <div class="compact-table-wrap" id="accounts-table-wrap">
+            <table class="compact-table">
+              <colgroup>
+                <col style="width:19%" />
+                <col style="width:13%" />
+                <col style="width:17%" />
+                <col style="width:22%" />
+                <col />
+                <col style="width:260px" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>BOT</th>
+                  <th>TRẠNG THÁI</th>
+                  <th>MAP / KHU VỰC</th>
+                  <th>CẤP ĐỘ &amp; QUÀ AFK</th>
+                  <th>TỌA ĐỘ / CÔNG CỤ</th>
+                  <th style="text-align:right">THAO TÁC</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: BẢNG CHECK LEVEL & QUÀ AFK -->
+        <section class="tab-panel" id="tab-stats">
+          <div class="section-head">
+            <div>
+              <h1>Bảng Check Level, Money &amp; Quà AFK</h1>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-sm btn-secondary" id="btn-stats-check-ping" title="Đo Ping / ms toàn bộ tài khoản">📶 Check Ping</button>
+              <div class="search-wrap">
+                <span class="search-ico">🔍</span>
+                <input type="text" id="search-stats" class="search-input" placeholder="Tìm tên tài khoản..." />
+              </div>
+              <select id="sort-stats" class="select-input">
+                <option value="default">Sắp xếp: Mặc định</option>
+                <option value="ping_asc">Ping / ms (Thấp → Cao)</option>
+                <option value="money_desc">Money (Cao → Thấp)</option>
+                <option value="xp_desc">Level XP (Cao → Thấp)</option>
+                <option value="prestige_desc">Prestige (Cao → Thấp)</option>
+                <option value="ascension_desc">Ascension (Cao → Thấp)</option>
+                <option value="afk_desc">Điểm quà AFK (Cao → Thấp)</option>
+                <option value="name_asc">Tên tài khoản (A → Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">Tổng tài khoản</span><span class="stat-ico">👥</span></div>
+              <div class="stat-value" id="lvl-stat-total">0</div>
+            </div>
+            <div class="stat-card accent-green">
+              <div class="stat-top"><span class="stat-label">Tổng Money</span><span class="stat-ico">💵</span></div>
+              <div class="stat-value" id="lvl-stat-sum-money">$0</div>
+            </div>
+            <div class="stat-card accent-green">
+              <div class="stat-top"><span class="stat-label">Tổng Level Kinh nghiệm</span><span class="stat-ico">✨</span></div>
+              <div class="stat-value" id="lvl-stat-sum-xp">0</div>
+            </div>
+            <div class="stat-card accent-amber">
+              <div class="stat-top"><span class="stat-label">Tổng Điểm quà AFK</span><span class="stat-ico">🎁</span></div>
+              <div class="stat-value" id="lvl-stat-sum-afk">0</div>
+            </div>
+            <div class="stat-card accent-blue">
+              <div class="stat-top"><span class="stat-label">Acc đang AFK</span><span class="stat-ico">💤</span></div>
+              <div class="stat-value" id="lvl-stat-afk-count">0</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tài khoản</th>
+                  <th>Trạng thái</th>
+                  <th>Money</th>
+                  <th>Level XP</th>
+                  <th>Prestige (/ascension)</th>
+                  <th>Ascension (/ascension)</th>
+                  <th>Quà AFK & Thời gian</th>
+                  <th style="text-align:right">Kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody id="stats-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: NHIỆM VỤ (GUILD MISSION + TÍCH HỢP AUTO ENCHANT & AUTO REFORGE) -->
+        <section class="tab-panel" id="tab-missions">
+          <!-- Sub-tab switcher inside Nhiệm vụ -->
+          <div class="mission-subtabs" id="mission-subtabs">
+            <button class="mission-subtab active" data-msub="guild">📜 Guild Mission (Ô 13–15)</button>
+            <button class="mission-subtab" data-msub="enchant">✨ Auto Enchant</button>
+            <button class="mission-subtab" data-msub="reforge">🔨 Auto Reforge</button>
+          </div>
+
+          <!-- SUB-PANEL 1: GUILD MISSION -->
+          <div class="mission-subpanel active" id="msub-guild">
+            <div class="section-head">
+              <div>
+                <h1>Nhiệm vụ Guild (Ô 13–15)</h1>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-secondary" id="btn-mis-scan">🔍 Quét NPC (10, 200, 8)</button>
+                <button class="btn btn-success" id="btn-mis-start">▶ Chạy lần lượt 13→15</button>
+                <button class="btn btn-danger" id="btn-mis-stop">⏹ Dừng</button>
+              </div>
+            </div>
+
+            <div class="craft-live-bar" id="mis-live-box">
+              <span class="muted">Chọn 1 hoặc nhiều tài khoản Online bên dưới → bấm <strong>Chạy lần lượt 13→15</strong> (sau khi xong sẽ tự ra NPC check lại mỗi 5 phút).</span>
+            </div>
+
+            <!-- Multi-Account Guild Mission Selector -->
+            <div class="card" style="margin-bottom:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                <h3 style="margin:0">👥 Chọn nhiều tài khoản đi làm Nhiệm vụ Guild (<span id="mis-multi-count">0</span> đã chọn)</h3>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-mis-select-all">☑ Chọn tất cả Online</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-mis-select-none">Bỏ chọn</button>
+                </div>
+              </div>
+              <div class="dump-account-list" id="mis-multi-acc-list" style="max-height:240px"></div>
+            </div>
+
+            <!-- 3 Mission Slots Grid (Ô 13, 14, 15) -->
+            <div class="mission-cards-grid" id="mis-cards-grid"></div>
+
+            <!-- Mission Execution Config -->
+            <div class="card">
+              <h3>⚙ Cấu hình Nhiệm vụ Guild &amp; Tích hợp Auto Enchant / Reforge</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tài khoản thực hiện (Online)</label>
+                  <select id="mis-account"></select>
+                </div>
+                <div class="form-group">
+                  <label>Khi làm NV Online (luôn làm cuối) sẽ đi:</label>
+                  <select id="mis-online-mode">
+                    <option value="mine">⛏ Đi Đào mỏ (Mine)</option>
+                    <option value="combat">⚔ Đi Đánh quái (Farm Mob)</option>
+                    <option value="afk" selected>💤 Vào Khu AFK (5024, 49, 5000)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Map Đào mỏ mặc định</label>
+                  <select id="mis-mine-map"></select>
+                </div>
+                <div class="form-group">
+                  <label>Map Đánh quái mặc định</label>
+                  <select id="mis-combat-map"></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group small"><label>NPC Đứng X</label><input type="number" id="mis-nx" value="10" /></div>
+                <div class="form-group small"><label>NPC Đứng Y</label><input type="number" id="mis-ny" value="200" /></div>
+                <div class="form-group small"><label>NPC Đứng Z</label><input type="number" id="mis-nz" value="8" /></div>
+                <div class="form-group">
+                  <label>Hướng NPC Guild Mission</label>
+                  <select id="mis-dir">
+                    <option value="east" selected>East (Đông, +X)</option>
+                    <option value="west">West (Tây, -X)</option>
+                    <option value="north">North (Bắc, -Z)</option>
+                    <option value="south">South (Nam, +Z)</option>
+                  </select>
+                </div>
+                <div class="form-group small"><label>Check lại (giây)</label><input type="number" id="mis-check-sec" value="45" min="15" /></div>
+                <div class="form-group small"><label>Tối đa/NV (phút)</label><input type="number" id="mis-max-min" value="20" min="2" /></div>
+                <div class="form-group small"><label>Tự check lại sau (phút)</label><input type="number" id="mis-recheck-min" value="5" min="1" max="120" title="Sau khi làm xong hết nhiệm vụ, cứ mỗi X phút bot tự ra NPC kiểm tra lại xem có nhiệm vụ mới chưa làm không" /></div>
+              </div>
+              <div class="form-check" style="margin-top:6px">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" id="mis-auto-recheck" checked />
+                  <span>🔁 Tự check lại nhiệm vụ mỗi 5 phút sau khi xong</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 2: AUTO ENCHANT (TÍCH HỢP TRONG NHIỆM VỤ) -->
+          <div class="mission-subpanel" id="msub-enchant">
+            <div class="section-head">
+              <div>
+                <h1>Auto Enchant</h1>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-success" id="btn-enc-start">✨ Bắt đầu Enchant</button>
+                <button class="btn btn-danger" id="btn-enc-stop">⏹ Dừng & Thu hồi đồ</button>
+              </div>
+            </div>
+
+          <div class="craft-live-bar" id="enc-live-box">
+            <span class="muted">Chọn tài khoản, loại dụng cụ và dòng Enchant bên dưới rồi bấm <strong>Bắt đầu Enchant</strong>.</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <h3>👤 Tài khoản & Dụng cụ cần Enchant</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tài khoản thực hiện (Online)</label>
+                  <select id="enc-account"></select>
+                </div>
+                <div class="form-group">
+                  <label>Loại dụng cụ</label>
+                  <select id="enc-category"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Chọn món đồ cụ thể trong kho đồ (hoặc tự tìm theo loại)</label>
+                <div class="pass-wrap">
+                  <select id="enc-item-slot" style="flex:1">
+                    <option value="">🎯 Tự tìm theo loại dụng cụ đã chọn</option>
+                  </select>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-enc-load-inv">🔄 Tải kho đồ</button>
+                </div>
+              </div>
+
+              <h3 class="sub-card-title">📍 Tọa độ & Cấu hình Bàn Enchant</h3>
+              <div class="form-row">
+                <div class="form-group"><label>Đứng X</label><input type="number" id="enc-sx" value="109" /></div>
+                <div class="form-group"><label>Đứng Y</label><input type="number" id="enc-sy" value="200" /></div>
+                <div class="form-group"><label>Đứng Z</label><input type="number" id="enc-sz" value="55" /></div>
+                <div class="form-group small"><label>Warp Slot</label><input type="number" id="enc-warpSlot" value="10" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Bàn Enchant X</label><input type="number" id="enc-tx" value="109" /></div>
+                <div class="form-group"><label>Bàn Enchant Y</label><input type="number" id="enc-ty" value="200" /></div>
+                <div class="form-group"><label>Bàn Enchant Z</label><input type="number" id="enc-tz" value="57" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Ô đặt đồ (1-45)</label><input type="number" id="enc-itemSlotNum" value="23" min="1" max="45" /></div>
+                <div class="form-group"><label>Ô bấm Enchant</label><input type="number" id="enc-actionSlotNum" value="41" min="1" max="45" /></div>
+                <div class="form-group"><label>Delay roll (ms)</label><input type="number" id="enc-delay" value="650" min="200" step="50" /></div>
+                <div class="form-group"><label>Max roll (0=∞)</label><input type="number" id="enc-maxRolls" value="0" min="0" /></div>
+              </div>
+              <div class="form-check">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" id="enc-autoWarp" />
+                  <span>Tự động dùng lệnh /warps (bỏ tích = đi thẳng tới tọa độ, không tele)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>✨ Chọn dòng Enchant & Cấp bậc (I – VI)</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Điều kiện dừng khi chọn nhiều dòng</label>
+                  <select id="enc-matchMode">
+                    <option value="any">Ra 1 trong các dòng đã chọn là dừng (HOẶC)</option>
+                    <option value="all">Phải ra ĐỦ TẤT CẢ các dòng đã chọn (VÀ)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>So sánh cấp bậc</label>
+                  <select id="enc-exactLevel">
+                    <option value="false">≥ Cấp đã chọn (khuyên dùng)</option>
+                    <option value="true">Đúng chính xác cấp đã chọn</option>
+                  </select>
+                </div>
+              </div>
+              <div class="craft-list" id="enc-targets-list"></div>
+            </div>
+          </div>
+          </div>
+
+          <!-- SUB-PANEL 3: AUTO REFORGE (TÍCH HỢP TRONG NHIỆM VỤ) -->
+          <div class="mission-subpanel" id="msub-reforge">
+            <div class="section-head">
+              <div>
+                <h1>Auto Reforge</h1>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-success" id="btn-rf-start">🔨 Bắt đầu Reforge</button>
+                <button class="btn btn-danger" id="btn-rf-stop">⏹ Dừng & Thu hồi đồ</button>
+              </div>
+            </div>
+
+          <div class="craft-live-bar" id="rf-live-box">
+            <span class="muted">Chọn tài khoản, loại dụng cụ, dòng Reforge và Cấp bậc bên dưới rồi bấm <strong>Bắt đầu Reforge</strong>.</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <h3>👤 Tài khoản & Dụng cụ cần Reforge</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tài khoản thực hiện (Online)</label>
+                  <select id="rf-account"></select>
+                </div>
+                <div class="form-group">
+                  <label>Loại dụng cụ</label>
+                  <select id="rf-category"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Chọn món đồ cụ thể trong kho đồ (hoặc tự tìm theo loại)</label>
+                <div class="pass-wrap">
+                  <select id="rf-item-slot" style="flex:1">
+                    <option value="">🎯 Tự tìm theo loại dụng cụ đã chọn</option>
+                  </select>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-rf-load-inv">🔄 Tải kho đồ</button>
+                </div>
+              </div>
+
+              <h3 class="sub-card-title">📍 Tọa độ & Cấu hình Anvil</h3>
+              <div class="form-row">
+                <div class="form-group"><label>Đứng X</label><input type="number" id="rf-sx" value="22" /></div>
+                <div class="form-group"><label>Đứng Y</label><input type="number" id="rf-sy" value="65" /></div>
+                <div class="form-group"><label>Đứng Z</label><input type="number" id="rf-sz" value="31" /></div>
+                <div class="form-group small"><label>Warp Slot</label><input type="number" id="rf-warpSlot" value="11" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Anvil X</label><input type="number" id="rf-tx" value="22" /></div>
+                <div class="form-group"><label>Anvil Y</label><input type="number" id="rf-ty" value="65" /></div>
+                <div class="form-group"><label>Anvil Z</label><input type="number" id="rf-tz" value="33" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Ô đặt đồ (1-45)</label><input type="number" id="rf-itemSlotNum" value="23" min="1" max="45" /></div>
+                <div class="form-group"><label>Ô bấm Reforge</label><input type="number" id="rf-actionSlotNum" value="41" min="1" max="45" /></div>
+                <div class="form-group"><label>Delay roll (ms)</label><input type="number" id="rf-delay" value="650" min="200" step="50" /></div>
+                <div class="form-group"><label>Max roll (0=∞)</label><input type="number" id="rf-maxRolls" value="0" min="0" /></div>
+              </div>
+              <div class="form-check">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" id="rf-autoWarp" checked />
+                  <span>Tự động /warps sang Map 2 (slot 11) trước rồi mới di chuyển tới Anvil</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>🏆 Chọn Cấp bậc (nhiều cấp cùng lúc) & Dòng Reforge</h3>
+              <div class="row-between">
+                <label class="muted">Chọn 1 hoặc nhiều cấp (bỏ chọn hết = mọi cấp miễn trúng dòng):</label>
+                <div class="btn-inline-group">
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-tier-epic-up">Từ Epic+</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-tier-select-all">Chọn hết</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-tier-clear-all">Mọi cấp</button>
+                </div>
+              </div>
+
+              <div class="tier-preview-grid" id="rf-tier-badges"></div>
+
+              <div class="form-check">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" id="rf-keepHigherTier" checked />
+                  <span>🛡 Tự động giữ lại nếu quay trúng dòng có cấp bậc cao hơn (giữ cấp cao nhất, không roll lố)</span>
+                </label>
+              </div>
+
+              <div class="row-between" style="margin-top:4px">
+                <label class="muted">Chọn 1 hoặc nhiều dòng Reforge:</label>
+                <div class="btn-inline-group">
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-rf-select-all">Chọn hết</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-rf-clear-all">Bỏ chọn</button>
+                </div>
+              </div>
+              <div class="reforge-chip-grid" id="rf-targets-list"></div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: CONSOLE & COMMANDS -->
+        <section class="tab-panel" id="tab-console">
+          <div class="section-head">
+            <div>
+              <h1>Console (Chỉ chat acc đã ghim)</h1>
+            </div>
+            <div class="header-actions">
+              <select id="log-filter-account" class="select-input">
+                <option value="pinned" selected>📌 Chỉ acc đã ghim</option>
+                <option value="all">Tất cả tài khoản</option>
+              </select>
+              <select id="log-filter-level" class="select-input">
+                <option value="all">Mọi loại log</option>
+                <option value="info">Hệ thống</option>
+                <option value="chat">Chat in-game</option>
+                <option value="success">Thành công</option>
+                <option value="warn">Cảnh báo</option>
+                <option value="error">Lỗi</option>
+              </select>
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="chk-autoscroll" checked />
+                <span>Tự cuộn</span>
+              </label>
+              <button class="btn btn-sm btn-secondary" id="btn-clear-logs">🗑 Xóa log</button>
+            </div>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-head">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <span class="term-title">LUCKYVN MANAGER — LIVE STREAM</span>
+            </div>
+            <div class="console-box" id="console-output"></div>
+          </div>
+
+          <div class="command-bar">
+            <select id="cmd-target" class="select-input">
+              <option value="all">📢 Gửi tất cả acc đang chạy</option>
+            </select>
+            <input type="text" id="cmd-input" class="text-input" placeholder="Nhập lệnh hoặc chat (vd: /autoclick, /warps, /ascension, /pv 1)..." />
+            <button class="btn btn-primary" id="btn-send-cmd">Gửi lệnh</button>
+          </div>
+          <div class="quick-cmds">
+            <span class="muted">Lệnh nhanh:</span>
+            <button class="chip" data-cmd="/boxmining">/boxmining</button>
+            <button class="chip" data-cmd="/warps">/warps</button>
+            <button class="chip" data-cmd="/autoclick">/autoclick</button>
+            <button class="chip" data-cmd="/ascension">/ascension</button>
+            <button class="chip" data-cmd="/spawn">/spawn</button>
+            <button class="chip" data-cmd="/sellall">/sellall</button>
+          </div>
+        </section>
+
+        <!-- TAB 6: MAPS -->
+        <section class="tab-panel" id="tab-maps">
+          <div class="section-head">
+            <div>
+              <h1>Bản đồ</h1>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="btn-open-add-map">➕ Thêm Map mới</button>
+            </div>
+          </div>
+
+          <div class="maps-grid" id="maps-grid"></div>
+        </section>
+
+        <!-- TAB 7: SETTINGS -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="section-head">
+            <div>
+              <h1>Cài đặt</h1>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="btn-save-settings">💾 Lưu toàn bộ cài đặt</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- CỘT TRÁI: Server & Đa tài khoản + Auto-Stash -->
+            <div class="settings-col">
+              <!-- Server & Multi-Acc -->
+              <div class="card">
+                <h3>🌐 Server & Đa tài khoản</h3>
+                <div class="form-row">
+                  <div class="form-group"><label>Server Host</label><input type="text" id="set-host" /></div>
+                  <div class="form-group small"><label>Port</label><input type="number" id="set-port" /></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>Phiên bản MC (trống = auto)</label><input type="text" id="set-version" placeholder="vd: 1.20.4 hoặc trống" /></div>
+                  <div class="form-group">
+                    <label>Auth mặc định</label>
+                    <select id="set-auth">
+                      <option value="offline">Offline (Cracked)</option>
+                      <option value="microsoft">Microsoft</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Lệnh vào cụm</label><input type="text" id="set-lobbyCmd" /></div>
+                  <div class="form-group"><label>Lệnh mở Warp</label><input type="text" id="set-warpCmd" /></div>
+                  <div class="form-group"><label>Lệnh Autoclick</label><input type="text" id="set-autoclickCmd" /></div>
+                </div>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Trễ bật / tắt mỗi acc (ms)</label><input type="number" id="set-staggerDelay" min="0" step="500" title="Áp dụng chung cho cả lúc Connect All và Stop All tài khoản" /></div>
+                  <div class="form-group"><label>Trễ Reconnect (ms)</label><input type="number" id="set-reconnectDelay" min="1000" step="500" /></div>
+                  <div class="form-group"><label>Tự check /ascension (phút)</label><input type="number" id="set-autoAscensionMins" min="0" max="120" title="0 = tắt tự check định kỳ" /></div>
+                </div>
+                <div class="form-check">
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-nav-autoSprint" />
+                    <span>🏃 Tự động chạy nhanh (Auto-Sprint) khi nhân vật di chuyển</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-lowCpuMode" checked />
+                    <span>⚡ Giảm tải CPU &amp; tối ưu Ping/ms khi đứng AFK / đào / farm</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Auto-Stash -->
+              <div class="card">
+                <h3>📦 Tự động cất đồ vào /pv khi đầy túi (Auto-Stash)</h3>
+                <div class="form-check">
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-as-enabled" />
+                    <span>Bật tự động cất 27 ô túi đồ chính vào /pv khi đầy (giữ nguyên 9 ô Hotbar)</span>
+                  </label>
+                </div>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Từ kho /pv</label><input type="number" id="set-as-fromPv" min="1" max="20" /></div>
+                  <div class="form-group"><label>Đến kho /pv</label><input type="number" id="set-as-toPv" min="1" max="20" /></div>
+                  <div class="form-group"><label>Cất khi còn ≤ ô trống</label><input type="number" id="set-as-minEmpty" min="0" max="26" /></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>Chu kỳ kiểm tra túi (ms)</label><input type="number" id="set-as-checkMs" min="2000" step="500" /></div>
+                  <div class="form-group"><label>Thời gian chờ giữa 2 lần cất (ms)</label><input type="number" id="set-as-cooldownMs" min="5000" step="1000" /></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI: Kill Aura + Sword + Auto-Tool -->
+            <div class="settings-col">
+              <!-- Combat -->
+              <div class="card">
+                <h3>⚔ Chế độ đánh quái (Kill Aura + Sword)</h3>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Tag tên quái (trống = mọi quái)</label><input type="text" id="set-cb-tag" placeholder="[HALLOWEEN]" /></div>
+                  <div class="form-group"><label>Ô Hotbar (0=auto)</label><input type="number" id="set-cb-weaponSlot" min="0" max="9" /></div>
+                  <div class="form-group"><label>Từ khóa vũ khí</label><input type="text" id="set-cb-weaponKw" placeholder="vd: kiếm, katana" /></div>
+                </div>
+                <div class="form-row form-row-4">
+                  <div class="form-group"><label>Tầm đánh (block)</label><input type="number" id="set-cb-range" step="0.1" min="1" max="8" /></div>
+                  <div class="form-group"><label>Tốc độ (ms)</label><input type="number" id="set-cb-interval" step="50" min="100" /></div>
+                  <div class="form-group"><label>Số quái/nhịp</label><input type="number" id="set-cb-maxTargets" min="0" max="50" /></div>
+                  <div class="form-group"><label>Trễ đa MT (ms)</label><input type="number" id="set-cb-multiDelay" min="0" max="200" step="5" /></div>
+                </div>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Tầm đuổi quái</label><input type="number" id="set-cb-chaseRange" step="1" /></div>
+                  <div class="form-group"><label>Lệch tối đa (m)</label><input type="number" id="set-cb-drift" step="0.5" /></div>
+                  <div class="form-group"><label>Quá xa warp lại (m)</label><input type="number" id="set-cb-rewarp" step="1" /></div>
+                </div>
+
+                <div class="sub-card-title">🌪 Đánh lan quái (Sweeping Edge / AoE)</div>
+                <div class="form-check">
+                  <label class="checkbox-wrap"><input type="checkbox" id="set-cb-sweep" /><span>Bật chế độ Đánh lan quái (Sweeping Edge chuẩn Minecraft)</span></label>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>Bán kính đánh lan (block)</label><input type="number" id="set-cb-sweepRadius" step="0.5" min="1.5" max="8" /></div>
+                  <div class="form-group"><label>Hồi thanh chém lan (ms)</label><input type="number" id="set-cb-sweepCooldown" step="25" min="200" max="1500" /></div>
+                </div>
+
+                <div class="sub-card-title">⚙ Tùy chọn chiến đấu</div>
+                <div class="settings-checks-2col">
+                  <label class="checkbox-wrap"><input type="checkbox" id="set-cb-sweepCluster" /><span>🎯 Chém tâm cụm đông quái nhất</span></label>
+                  <label class="checkbox-wrap"><input type="checkbox" id="set-cb-multi" /><span>Đánh đa mục tiêu cùng lúc</span></label>
+                  <label class="checkbox-wrap"><input type="checkbox" id="set-cb-look" /><span>Tự xoay đầu nhìn mục tiêu</span></label>
+                  <label class="checkbox-wrap"><input type="checkbox" id="set-cb-chase" /><span>Tự đuổi theo quái (bỏ = đứng yên)</span></label>
+                </div>
+              </div>
+
+              <!-- Auto-Tool -->
+              <div class="card">
+                <h3>⛏ Tự đổi dụng cụ đào (Auto-Tool)</h3>
+                <div class="form-check">
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-at-enabled" />
+                    <span>Bật tự động đổi dụng cụ theo block đang đào</span>
+                  </label>
+                </div>
+                <div class="form-row form-row-3">
+                  <div class="form-group"><label>Chu kỳ kiểm tra (ms)</label><input type="number" id="set-at-check" min="50" /></div>
+                  <div class="form-group"><label>Cooldown đổi tool (ms)</label><input type="number" id="set-at-cooldown" min="50" /></div>
+                  <div class="form-group"><label>Độ bền tối thiểu</label><input type="number" id="set-at-minDur" min="0" /></div>
+                </div>
+                <div class="settings-checks-2col">
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-at-hotbarOnly" />
+                    <span>Chỉ chọn dụng cụ trên Hotbar (ô 1–9)</span>
+                  </label>
+                  <label class="checkbox-wrap">
+                    <input type="checkbox" id="set-at-avoidLowDur" />
+                    <span>Tránh đồ sắp hỏng (trừ Unbreakable)</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label>Ép dụng cụ theo tên block (JSON)</label>
+                  <textarea id="set-at-custom" rows="2" class="mono"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ACCOUNT -->
+  <div class="modal-backdrop" id="modal-account">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-account-title">Thêm tài khoản mới</h2>
+        <button class="btn-icon" data-close="modal-account">✕</button>
+      </div>
+      <form id="form-account">
+        <input type="hidden" id="acc-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tên tài khoản (Username) *</label>
+            <input type="text" id="acc-username" required placeholder="vd: Heung610" />
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu (/login)</label>
+            <div class="pass-wrap">
+              <input type="password" id="acc-password" placeholder="Nhập mật khẩu game" />
+              <button type="button" class="btn-eye" id="btn-toggle-pass">👁</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Lộ trình / Map Farm</label><select id="acc-mapId"></select></div>
+          <div class="form-group">
+            <label>Loại tài khoản</label>
+            <select id="acc-auth">
+              <option value="offline">Offline (Cracked)</option>
+              <option value="microsoft">Microsoft</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Server riêng (trống = mặc định)</label><input type="text" id="acc-host" placeholder="mc.luckyvn.com" /></div>
+          <div class="form-group small"><label>Port</label><input type="number" id="acc-port" placeholder="25565" /></div>
+          <div class="form-group small"><label>Version</label><input type="text" id="acc-version" placeholder="auto" /></div>
+        </div>
+        <div class="form-group">
+          <label>SOCKS5 Proxy riêng (tùy chọn)</label>
+          <input type="text" id="acc-proxy" placeholder="vd: ip:port hoặc ip:port:user:pass" />
+        </div>
+        <div class="form-group">
+          <label>Ghi chú</label>
+          <input type="text" id="acc-note" placeholder="vd: Acc đào Map 8 chính" />
+        </div>
+        <div class="form-check">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="acc-autoReconnect" checked />
+            <span>Tự động kết nối lại (Auto Reconnect) khi bị kick / chết / mất mạng</span>
+          </label>
+        </div>
+        <div class="form-check">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="acc-autoPrestige" checked />
+            <span>⭐ Tự động nâng Prestige (/ascension) khi đủ điều kiện cho tài khoản này</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-account">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK IMPORT -->
+  <div class="modal-backdrop" id="modal-bulk">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📥 Nhập nhiều tài khoản cùng lúc</h2>
+        <button class="btn-icon" data-close="modal-bulk">✕</button>
+      </div>
+      <form id="form-bulk">
+        <div class="form-group">
+          <label>Map mặc định cho các tài khoản nhập vào</label>
+          <select id="bulk-mapId"></select>
+        </div>
+        <div class="form-group">
+          <label>Danh sách tài khoản (mỗi dòng 1 acc: username:password[:mapId[:proxy]])</label>
+          <textarea id="bulk-lines" rows="8" class="mono" placeholder="Acc01:pass123&#10;Acc02:pass456:afk_zone"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-bulk">Hủy</button>
+          <button type="submit" class="btn btn-primary">Nhập danh sách</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MAP -->
+  <div class="modal-backdrop" id="modal-map">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-map-title">Thêm / Sửa Map</h2>
+        <button class="btn-icon" data-close="modal-map">✕</button>
+      </div>
+      <form id="form-map">
+        <div class="form-row">
+          <div class="form-group"><label>Mã Map (ID) *</label><input type="text" id="map-id" required placeholder="vd: map10" /></div>
+          <div class="form-group">
+            <label>Chế độ</label>
+            <select id="map-mode">
+              <option value="mine">⛏ Đào block (Mine + Auto-Tool + /autoclick)</option>
+              <option value="combat">⚔ Đánh quái (Combat + Kill Aura)</option>
+              <option value="idle">🧪 Sảnh chờ / Test (chỉ vào sảnh, không làm gì)</option>
+              <option value="afk">💤 Khu AFK (đi cổng AFK rồi đứng im)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Tên hiển thị *</label><input type="text" id="map-name" required placeholder="vd: Map 10 - Đào trực tiếp" /></div>
+        <div class="form-row">
+          <div class="form-group small"><label>Slot /warps *</label><input type="number" id="map-warpSlot" required min="0" /></div>
+          <div class="form-group"><label>Tọa độ X</label><input type="number" id="map-x" required /></div>
+          <div class="form-group"><label>Tọa độ Y</label><input type="number" id="map-y" required /></div>
+          <div class="form-group"><label>Tọa độ Z</label><input type="number" id="map-z" required /></div>
+        </div>
+        <div class="form-group">
+          <label>Waypoints trung gian (JSON mảng, để [] nếu đi thẳng)</label>
+          <textarea id="map-waypoints" rows="3" class="mono">[]</textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-map">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Map</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KHO ĐỒ NHÂN VẬT & /PV 1-4 -->
+  <div class="modal-backdrop" id="modal-inventory">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div class="inv-header-left">
+          <h2>🎒 Kho đồ & Kho dự bị</h2>
+          <select id="inv-account-select" class="select-input"></select>
+          <span class="status-badge st-stopped" id="inv-online-badge">Offline</span>
+        </div>
+        <div class="inv-header-right">
+          <button class="btn btn-sm btn-secondary" id="btn-inv-refresh">🔄 Làm mới</button>
+          <button class="btn-icon" data-close="modal-inventory">✕</button>
+        </div>
+      </div>
+
+      <div class="inv-summary" id="inv-summary"></div>
+
+      <div class="pv-toolbar">
+        <div class="pv-btn-group">
+          <span class="pv-label">Kho dự bị:</span>
+          <button class="btn btn-sm btn-secondary pv-open-btn" data-pv="1">📦 /pv 1</button>
+          <button class="btn btn-sm btn-secondary pv-open-btn" data-pv="2">📦 /pv 2</button>
+          <button class="btn btn-sm btn-secondary pv-open-btn" data-pv="3">📦 /pv 3</button>
+          <button class="btn btn-sm btn-secondary pv-open-btn" data-pv="4">📦 /pv 4</button>
+        </div>
+        <div class="pv-action-group">
+          <button class="btn btn-sm btn-primary" id="btn-pv-stash">📥 Cất túi vào PV (trừ Hotbar)</button>
+          <button class="btn btn-sm btn-success" id="btn-pv-stash-all">⚡ Tự cất PV 1→4</button>
+          <button class="btn btn-sm btn-danger-outline" id="btn-pv-close" style="display:none">✖ Đóng PV</button>
+        </div>
+      </div>
+
+      <div class="pv-container" id="pv-container" style="display:none">
+        <div class="pv-container-head">
+          <div class="inv-section-title" id="pv-title" style="margin:0">Kho dự bị /pv</div>
+          <span class="muted" id="pv-stats"></span>
+        </div>
+        <div class="inv-grid-9" id="inv-pv-grid"></div>
+      </div>
+
+      <div class="inv-layout">
+        <div class="inv-side">
+          <div class="inv-section-title">Giáp & Phụ</div>
+          <div class="inv-armor-col" id="inv-armor-grid"></div>
+        </div>
+        <div class="inv-main-area">
+          <div class="inv-section-title">Túi đồ chính (27 ô)</div>
+          <div class="inv-grid-9" id="inv-main-grid"></div>
+          <div class="inv-section-title" style="margin-top:12px">Thanh Hotbar (Ô 1 – 9)</div>
+          <div class="inv-grid-9" id="inv-hotbar-grid"></div>
+        </div>
+      </div>
+
+      <div class="inv-detail-panel" id="inv-detail-panel">
+        <span class="muted">Nhấp vào một ô vật phẩm bất kỳ để xem chi tiết Tên, Độ bền, Enchant, Lore, cầm lên tay hoặc chuyển nhanh.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOM ĐỒ (/SPAWN -> KHU AFK -> 5039 50 4970 -> VỨT PV 1-4 & TÚI CHÍNH HƯỚNG NORTH) -->
+  <div class="modal-backdrop" id="modal-dump">
+    <div class="modal modal-wide" style="max-width:680px">
+      <div class="modal-header">
+        <h2>📦 Gom đồ</h2>
+        <button class="btn-icon" data-close="modal-dump">✕</button>
+      </div>
+
+      <div class="dump-picker-head">
+        <span style="font-weight:700;font-size:13px">Chọn tài khoản thực hiện (<strong id="dump-selected-count">0</strong>)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-select-online">🟢 Chọn tất cả đang Online</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-clear-select">Bỏ chọn</button>
+        </div>
+      </div>
+
+      <div class="dump-account-list" id="dump-account-list"></div>
+
+      <div class="dump-options-box">
+        <div class="form-row">
+          <div class="form-group small">
+            <label>Tọa độ X</label>
+            <input type="number" id="dump-x" value="5039" />
+          </div>
+          <div class="form-group small">
+            <label>Tọa độ Y</label>
+            <input type="number" id="dump-y" value="50" />
+          </div>
+          <div class="form-group small">
+            <label>Tọa độ Z</label>
+            <input type="number" id="dump-z" value="4970" />
+          </div>
+          <div class="form-group">
+            <label>Hướng vứt đồ</label>
+            <select id="dump-direction">
+              <option value="north" selected>North (Bắc, -Z)</option>
+              <option value="south">South (Nam, +Z)</option>
+              <option value="east">East (Đông, +X)</option>
+              <option value="west">West (Tây, -X)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dump-pv-picker">
+          <div class="dump-pv-head">
+            <span style="font-size:12.5px;font-weight:700;color:var(--text-muted)">Chọn kho <code>/pv</code> muốn vứt (tích chọn từng kho):</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-pv-all">Chọn cả 4</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-pv-none">Bỏ chọn PV</button>
+            </div>
+          </div>
+          <div class="dump-pv-chips" id="dump-pv-chips">
+            <label class="dump-pv-chip active"><input type="checkbox" class="dump-pv-chk" value="1" checked /><span>📦 /pv 1</span></label>
+            <label class="dump-pv-chip active"><input type="checkbox" class="dump-pv-chk" value="2" checked /><span>📦 /pv 2</span></label>
+            <label class="dump-pv-chip active"><input type="checkbox" class="dump-pv-chk" value="3" checked /><span>📦 /pv 3</span></label>
+            <label class="dump-pv-chip active"><input type="checkbox" class="dump-pv-chk" value="4" checked /><span>📦 /pv 4</span></label>
+          </div>
+        </div>
+
+        <div class="dump-pv-picker">
+          <div class="dump-pv-head">
+            <span style="font-size:12.5px;font-weight:700;color:var(--text-muted)">🎯 Tùy chọn vật phẩm vứt (mở kho đồ từng acc để chọn món — không vứt hết kho):</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-secondary dump-filter-mode-btn" id="btn-dump-mode-all" data-mode="all">📦 Vứt tất cả đồ</button>
+              <button type="button" class="btn btn-sm btn-secondary dump-filter-mode-btn active" id="btn-dump-mode-selected" data-mode="selected">🎯 Chỉ vứt món đã chọn</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-dump-open-inv-picker" title="Mở kho đồ & /pv của tài khoản để bấm chọn trực tiếp từng vật phẩm muốn vứt">🎒 Mở kho chọn đồ</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-items-all">Chọn hết</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-items-none">Bỏ chọn</button>
+              <button type="button" class="btn btn-sm btn-danger-outline" id="btn-dump-items-clear" title="Xóa toàn bộ vật phẩm khỏi danh sách cần vứt">🗑 Xóa hết món</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-items-reset" style="display:none" title="Khôi phục lại 4 món gợi ý mặc định (Sugar, Phantom Membrane, Bone, Pumpkin Seeds)">↺ Mặc định</button>
+            </div>
+          </div>
+
+          <div class="dump-custom-add-row">
+            <input type="text" id="dump-custom-item-input" placeholder="Hoặc nhập thêm tên / ID vật phẩm muốn vứt (vd: coal, diamond, cobblestone...)" />
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-add-custom">+ Thêm món</button>
+          </div>
+
+          <div class="dump-item-chips" id="dump-item-chips"></div>
+        </div>
+
+        <div class="dump-checks-row">
+          <label class="checkbox-wrap"><input type="checkbox" id="dump-chk-main" checked /><span>Vứt túi chính (27 ô, giữ nguyên Hotbar)</span></label>
+          <label class="checkbox-wrap"><input type="checkbox" id="dump-chk-return" checked /><span>Tự quay lại Mine / Combat / AFK</span></label>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content:space-between">
+        <button type="button" class="btn btn-sm btn-danger-outline" id="btn-dump-stop-all">🛑 Dừng tất cả Gom đồ</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-secondary" data-close="modal-dump">Đóng</button>
+          <button type="button" class="btn btn-dump" id="btn-dump-start">📦 Bắt đầu Gom đồ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MỞ KHO ĐỒ & /PV TỪNG ACC ĐỂ CHỌN VẬT PHẨM VỨT (GOM ĐỒ) -->
+  <div class="modal-backdrop dump-picker-backdrop" id="modal-dump-picker">
+    <div class="modal modal-wide" style="max-width:740px">
+      <div class="modal-header">
+        <div>
+          <h2 id="dump-picker-title">🎒 Chọn vật phẩm vứt từ kho đồ</h2>
+          <div class="mastery-sub">Bấm trực tiếp vào từng ô vật phẩm để chọn / bỏ chọn vào danh sách vứt của Gom đồ</div>
+        </div>
+        <button class="btn-icon" data-close="modal-dump-picker">✕</button>
+      </div>
+
+      <div class="dump-picker-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <label style="font-size:12px;color:var(--text-muted);font-weight:700">Tài khoản:</label>
+          <select id="dump-picker-account" class="select-input"></select>
+        </div>
+        <div class="dump-picker-tabs" id="dump-picker-tabs">
+          <button type="button" class="btn btn-sm btn-primary active" data-dp-src="inv">🎒 Túi chính (27 ô)</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-dp-src="pv1">📦 /pv 1</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-dp-src="pv2">📦 /pv 2</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-dp-src="pv3">📦 /pv 3</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-dp-src="pv4">📦 /pv 4</button>
+        </div>
+      </div>
+
+      <div class="mastery-status-line" id="dump-picker-status"></div>
+      <div class="dump-picker-grid inv-grid-9" id="dump-picker-grid"></div>
+
+      <div class="modal-footer" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="muted" style="font-size:12px" id="dump-picker-selected-info">Đã chọn 0 ô để vứt</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-dump-picker-clear-tab" title="Bỏ chọn tất cả các ô đang chọn trong kho này">🧹 Bỏ chọn kho này</button>
+          <button type="button" class="btn btn-primary" data-close="modal-dump-picker">✅ Xong (Quay lại Gom đồ)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN WEB (DỮ LIỆU RIÊNG BIỆT TỪNG NGƯỜI DÙNG) -->
+  <div class="modal-backdrop" id="modal-auth">
+    <div class="modal auth-modal">
+      <div class="modal-header">
+        <h2 id="modal-auth-title">🔐 Tài khoản Web</h2>
+        <button class="btn-icon" data-close="modal-auth">✕</button>
+      </div>
+
+      <!-- VIEW A: ĐĂNG NHẬP / ĐĂNG KÝ -->
+      <form id="form-auth" class="modal-body" style="display:flex;flex-direction:column;gap:11px">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="auth-tab-login" data-auth-mode="login">🔑 Đăng nhập</button>
+          <button type="button" class="auth-tab" id="auth-tab-register" data-auth-mode="register">✨ Đăng ký mới</button>
+        </div>
+
+        <!-- Chọn máy chủ chạy Bot: Server hiện tại hoặc Máy chủ Local (PC) — dùng chung 1 tài khoản & dữ liệu -->
+        <div class="auth-server-box">
+          <div class="auth-server-switch" role="group">
+            <button type="button" class="auth-server-btn active" id="btn-srv-current" data-srv-mode="current">🌐 Server hiện tại</button>
+            <button type="button" class="auth-server-btn" id="btn-srv-local" data-srv-mode="local">💻 Máy chủ Local (PC)</button>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:6px;text-align:center">🔗 Dùng chung 1 tài khoản Web &amp; tự động đồng bộ dữ liệu giữa cả 2 máy chủ</div>
+          <div class="form-group" id="auth-local-url-group" style="display:none;margin-top:8px">
+            <label for="auth-local-url">IP Local PC (dùng được cả 4G/5G không cần chung Wi-Fi) hoặc link Tunnel</label>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="auth-local-url" style="flex:1;min-width:0" placeholder="vd: 192.168.1.10 hoặc http://localhost:3456" autocomplete="off" />
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-fetch-local-ip" title="Tự động lấy IP Local của máy chủ PC đang bật">📡 Lấy IP</button>
+            </div>
+            <div id="auth-local-hosts-list" class="auth-saved-users" style="margin-top:6px;display:none"></div>
+          </div>
+        </div>
+
+        <!-- Danh sách tên tài khoản Web đã lưu sẵn (bấm chọn nhanh -> chỉ cần nhập mật khẩu) -->
+        <div id="auth-saved-users" class="auth-saved-users" style="display:none"></div>
+
+        <div class="form-group">
+          <label for="auth-username">Tên đăng nhập</label>
+          <input type="text" id="auth-username" placeholder="vd: hung_farm (3–32 ký tự, không dấu)" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Mật khẩu</label>
+          <input type="password" id="auth-password" placeholder="Nhập mật khẩu (tối thiểu 4 ký tự)" autocomplete="current-password" required />
+        </div>
+
+        <div class="form-group" id="auth-password2-group" style="display:none">
+          <label for="auth-password2">Nhập lại mật khẩu</label>
+          <input type="password" id="auth-password2" placeholder="Nhập lại mật khẩu giống ô trên" autocomplete="new-password" />
+        </div>
+
+        <div class="form-check">
+          <label class="checkbox-wrap auth-remember-wrap">
+            <input type="checkbox" id="auth-remember" />
+            <span>💾 Tự động đăng nhập lần sau (bỏ tích = luôn lưu sẵn tên tài khoản, chỉ cần nhập mật khẩu)</span>
+          </label>
+        </div>
+
+        <div id="auth-status" class="muted" style="font-size:12px;min-height:16px"></div>
+
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div>
+            <button type="button" class="btn btn-secondary" id="btn-auth-back-profile" style="display:none">← Quay lại</button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-secondary" data-close="modal-auth">Đóng</button>
+            <button type="submit" class="btn btn-primary" id="btn-auth-submit">🔑 Đăng nhập</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- VIEW B: THÔNG TIN TÀI KHOẢN ĐANG ĐĂNG NHẬP -->
+      <div id="auth-profile-view" class="modal-body" style="display:none;flex-direction:column;gap:14px">
+        <div class="auth-profile-card">
+          <div class="auth-avatar" id="auth-profile-avatar">U</div>
+          <div class="auth-profile-info">
+            <div class="auth-profile-name" id="auth-profile-username">@user</div>
+            <div class="auth-profile-meta" id="auth-profile-server">🟢 Đang nối máy chủ • Tự động sao lưu</div>
+            <div class="auth-profile-stats">Đang quản lý: <strong id="auth-profile-acc-count">0</strong> tài khoản Minecraft</div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary" id="btn-auth-switch">🔄 Đổi tài khoản / Máy chủ</button>
+            <button type="button" class="btn btn-danger" id="btn-auth-logout">🚪 Đăng xuất</button>
+          </div>
+          <button type="button" class="btn btn-secondary" data-close="modal-auth">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SCOREBOARD LIVE -->
+  <div class="modal-backdrop" id="modal-scoreboard">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-sb-title">📋 Bảng điểm (Scoreboard)</h2>
+        <button class="btn-icon" data-close="modal-scoreboard">✕</button>
+      </div>
+      <div id="modal-sb-body" class="sb-box"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-scoreboard">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MASTERY (/mastery) & AUTO-PRESTIGE RIÊNG TỪNG ACC -->
+  <div class="modal-backdrop" id="modal-mastery">
+    <div class="modal modal-mastery-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-mastery-title">🌟 Mastery (/mastery)</h2>
+          <div class="mastery-sub" id="modal-mastery-meta">Bảng 9×4 • Ô 11–17 • Chuột trái +1 Lv | Chuột phải +5 Lv</div>
+        </div>
+        <button class="btn-icon" data-close="modal-mastery">✕</button>
+      </div>
+      <div class="mastery-body">
+        <div class="mastery-top-bar">
+          <label class="mastery-prestige-toggle" title="Bật/tắt tự động nâng Prestige (/ascension) riêng cho tài khoản này">
+            <input type="checkbox" id="mastery-auto-prestige" checked />
+            <span>⭐ Tự động Prestige</span>
+            <span class="mastery-prestige-pill" id="mastery-prestige-pill">ĐANG BẬT</span>
+          </label>
+          <div class="mastery-top-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-mastery-check-asc" title="Gửi lệnh /ascension để cập nhật Prestige & Ascension">⚡ /ascension</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-mastery-refresh">🔄 Check /mastery</button>
+          </div>
+        </div>
+
+        <div class="mastery-points-bar" id="mastery-points-bar">
+          <span>✨ Điểm Mastery đang có (Ô #31 — Prestige Points):</span>
+          <strong class="mastery-points-val" id="mastery-points-val">--</strong>
+        </div>
+        <div class="mastery-summary-bar" id="mastery-summary-bar" style="display:none"></div>
+        <div class="mastery-status-line" id="mastery-status-line"></div>
+        <div class="mastery-list" id="mastery-list"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;align-items:center">
+        <span class="muted" style="font-size:11.5px" id="mastery-updated-at">Chưa check /mastery</span>
+        <button type="button" class="btn btn-secondary" data-close="modal-mastery">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT & LOG BAR (Compact UI Mode - Image 1 Style) -->
+  <div class="bottom-log-dock" id="bottom-log-dock">
+    <div class="bottom-log-drawer" id="bottom-log-drawer">
+      <div class="bottom-log-drawer-head">
+        <span>💬 Chat & Log trực tiếp</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn btn-sm btn-secondary" id="btn-drawer-open-console">Mở Console đầy đủ ↗</button>
+          <button class="btn-icon" id="btn-drawer-close" title="Thu gọn">✕</button>
+        </div>
+      </div>
+      <div class="bottom-log-drawer-body" id="bottom-log-drawer-body"></div>
+    </div>
+    <button class="bottom-log-pill" id="bottom-log-pill" type="button">
+      <span class="bottom-log-tag">Chat & Log</span>
+      <span class="bottom-log-sep">•</span>
+      <span class="bottom-log-dot"></span>
+      <span class="bottom-log-preview" id="bottom-log-preview">Chưa có log mới...</span>
+      <span class="bottom-log-chevron" id="bottom-log-chevron">▲</span>
+    </button>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

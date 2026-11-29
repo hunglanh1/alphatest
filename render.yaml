@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: luckyvn-manager
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/luckyvn-data
+      - key: LOW_MEMORY_MODE
+        value: "true"
+      - key: AUTO_START_BOTS
+        value: "true"
+      - key: AUTH_SECRET
+        sync: false
+      - key: USERS_SEED
+        sync: false
+      - key: ACCOUNTS_SEED
+        sync: false
